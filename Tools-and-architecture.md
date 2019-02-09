@@ -3,6 +3,7 @@
 - dumpcap (read the man page)
 - tshark (read the man page)
 - iptables (we will block/unblock using this).
+- dnsmasq (algo already enables blocking using this) 
 
 ## Server default OS
 
