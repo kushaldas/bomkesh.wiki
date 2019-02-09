@@ -14,7 +14,7 @@
 
 algo setup a [wireguard](https://www.wireguard.com/) based VPN box in the cloud. For the experiment, I am using DigitalOcean. By default, it uses the cheapest droplet, means 1GB RAM and 1 VCPU (keep that in mind).
 
-In this setup, we get `wg0` interface for all the traffic from the VPN. We will be dumping all packets from this interface using `dumpcap`.
+In this setup, we get `wg0` interface for all the traffic from the VPN. We will be dumping all packets from this interface using `dumpcap`. Maybe we will dump in every 5 seconds and process the file using some sort of queue.
 
 ### How to convert pcap(ng) files to our usable Python data?
 
