@@ -4,6 +4,10 @@
 - tshark (read the man page)
 - iptables (we will block/unblock using this).
 
+## Server default OS
+
+`Ubuntu 18.10`
+
 
 
 ## Basic architecture
