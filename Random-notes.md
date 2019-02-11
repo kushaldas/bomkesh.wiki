@@ -17,3 +17,7 @@ https://download.dnscrypt.info/blacklists/domains/mybase.txt also contains a lot
 ## Need good ways to find out which IP belongs to which company?
 
 Maybe we can query using IP, but, first we should do a reverse DNS lookup.
+
+### Ransomware block list
+
+https://ransomwaretracker.abuse.ch/blocklist/
