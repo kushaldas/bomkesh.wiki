@@ -16,6 +16,7 @@ algo setup a [wireguard](https://www.wireguard.com/) based VPN box in the cloud.
 
 In this setup, we get `wg0` interface for all the traffic from the VPN. We will be dumping all packets from this interface using [bomcapture](https://github.com/kushaldas/bomcapure) tool. It will put the data in the different queues in redis.
 
+For normal packets, we will only capture outgoing packets now.
 
 ## Different Data queues
 
@@ -30,6 +31,11 @@ This stores all the DNS query answers we receive.
 ### packets
 
 This will store all the other types of data packet details.
+
+### rawpackets
+
+This queue will be filled up *bomcapture** tool, and the **ajit** will parse the information, save to db, and
+requeue to the other queues for the web application.
 
 
 ## FAQ
