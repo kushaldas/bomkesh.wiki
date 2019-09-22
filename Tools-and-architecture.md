@@ -31,3 +31,10 @@ This stores all the DNS query answers we receive.
 
 This will store all the other types of data packet details.
 
+
+## FAQ
+
+### Why can't bomcapure process the data and also save in the db?
+
+Because there will be a lot of packets coming in, and it has to process them fast. That is why we are pushing the data
+into **redis** for further processing.
