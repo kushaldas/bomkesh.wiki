@@ -1,13 +1,12 @@
 - [algo](https://github.com/trailofbits/algo)
-- Wireshark
-- dumpcap (read the man page)
-- tshark (read the man page)
-- iptables (we will block/unblock using this).
-- dnsmasq (algo already enables blocking using this) 
+- Our golang tools for packet capture
+- redis as the queue
+- Flask web app from this repo for frontend
 
 ## Server default OS
 
-`Ubuntu 18.10`
+- `Ubuntu 18.04`
+- `Ubuntu 19.10`
 
 
 
@@ -15,10 +14,20 @@
 
 algo setup a [wireguard](https://www.wireguard.com/) based VPN box in the cloud. For the experiment, I am using DigitalOcean. By default, it uses the cheapest droplet, means 1GB RAM and 1 VCPU (keep that in mind).
 
-In this setup, we get `wg0` interface for all the traffic from the VPN. We will be dumping all packets from this interface using `dumpcap`. Maybe we will dump in every 5 seconds and process the file using some sort of queue.
+In this setup, we get `wg0` interface for all the traffic from the VPN. We will be dumping all packets from this interface using [bomcapture](https://github.com/kushaldas/bomcapure) tool. It will put the data in the different queues in redis.
 
-### How to convert pcap(ng) files to our usable Python data?
 
-I am using `tshark` to convert the data into `JSON` file first, then add them into a database using `sqlalchemy`. [SQLite](https://sqlite.org/index.html) should be good enough to start working on. I have added a lot of extra indexes of the tables, though that increases the size of the database file, the queries are amazingly fast.
+## Different Data queues
 
+### dnsqueue
+
+This stores the DNS queries from the system.
+
+### dnsanswers
+
+This stores all the DNS query answers we receive.
+
+### packets
+
+This will store all the other types of data packet details.
 
