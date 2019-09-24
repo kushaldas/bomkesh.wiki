@@ -54,6 +54,7 @@ requeue to the other queues for the web application.
 
 - How to block any host/company efficiently?
 - What all ways should we allow to block?
+- Which database to use? For small vms, a sqlite db is better. Problem: only one can write to it at a time.
 
 
 
