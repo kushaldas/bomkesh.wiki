@@ -50,6 +50,13 @@ requeue to the other queues for the web application.
 
 - We have to be very sure on sanitizing the user input for the blocking/unblocking ip/hostnames
 
+## Open Questions
+
+- How to block any host/company efficiently?
+- What all ways should we allow to block?
+
+
+
 ## FAQ
 
 ### Why can't bomcapure process the data and also save in the db?
