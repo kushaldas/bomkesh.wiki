@@ -1,5 +1,5 @@
 - [algo](https://github.com/trailofbits/algo)
-- Our golang tools for packet capture
+- Our golang tools for packet capture & processing
 - redis as the queue
 - Flask web app from this repo for frontend
 
