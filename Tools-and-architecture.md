@@ -12,21 +12,22 @@
 
 ## Basic architecture
 
+![General diagram](https://kushaldas.in/images/general-bomkesh.png)
+
 algo setup a [wireguard](https://www.wireguard.com/) based VPN box in the cloud. For the experiment, I am using DigitalOcean. By default, it uses the cheapest droplet, means 1GB RAM and 1 VCPU (keep that in mind).
 
 In this setup, we get `wg0` interface for all the traffic from the VPN. We will be dumping all packets from this interface using [bomcapture](https://github.com/kushaldas/bomcapure) tool. It will put the data in the different queues in redis.
 
 For normal packets, we will only capture outgoing packets now.
 
-## Different Data queues
+![Current architecture](https://kushaldas.in/images/current_bomkesh_20190924.png)
+
+
+## Different Data queues on redis
 
 ### dnsqueue
 
 This stores the DNS queries from the system.
-
-### dnsanswers
-
-This stores all the DNS query answers we receive.
 
 ### packets
 
@@ -37,6 +38,12 @@ This will store all the other types of data packet details.
 This queue will be filled up *bomcapture** tool, and the **ajit** will parse the information, save to db, and
 requeue to the other queues for the web application.
 
+
+## Applications runnings
+
+- **bomcapture**: this captures the raw packets from `wg0` and pushes to `rawqueue` queue
+- **ajit**: processes the packets, and pass them to right queue to be consumed by the web app, also will save to db.
+- **bomkesh**: the actual web app with which the users can interact on their phone.
 
 ## FAQ
 
