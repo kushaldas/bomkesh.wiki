@@ -22,6 +22,7 @@ For normal packets, we will only capture outgoing packets now.
 
 ![Current architecture](https://kushaldas.in/images/current_bomkesh_20190924.png)
 
+^^ right click and view the image in full size.
 
 ## Different Data queues on redis
 
