@@ -40,11 +40,15 @@ This queue will be filled up *bomcapture** tool, and the **ajit** will parse the
 requeue to the other queues for the web application.
 
 
-## Applications runnings
+## Applications running
 
 - **bomcapture**: this captures the raw packets from `wg0` and pushes to `rawqueue` queue
 - **ajit**: processes the packets, and pass them to right queue to be consumed by the web app, also will save to db.
 - **bomkesh**: the actual web app with which the users can interact on their phone.
+
+## Security Implications
+
+- We have to be very sure on sanitizing the user input for the blocking/unblocking ip/hostnames
 
 ## FAQ
 
